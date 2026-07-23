@@ -1,0 +1,45 @@
+# Core Framework
+fastapi==0.115.12
+uvicorn[standard]==0.34.3
+python-dotenv==1.1.1
+orjson==3.10.15
+
+# Data Validation
+pydantic==2.11.7
+pydantic-settings==2.9.1
+
+# Database — MongoDB
+beanie==1.29.0
+motor==3.7.1
+
+# Database — Redis
+redis[asyncio]==6.2.0
+
+# Authentication
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+python-multipart==0.0.20
+
+# AI / LLM
+openai==1.93.3
+langchain==0.3.25
+langchain-openai==0.3.23
+langgraph==0.5.3
+langchain-community==0.3.1
+duckduckgo-search==7.5.0
+
+# HTTP Client
+httpx==0.28.1
+
+# Async File I/O
+aiofiles==24.1.0
+
+# Structured Logging
+structlog==25.4.0
+
+# Dev / Quality Tools
+ruff==0.11.13
+mypy==1.16.1
+pytest==8.4.1
+pytest-asyncio==1.0.0
+pytest-env==1.1.5

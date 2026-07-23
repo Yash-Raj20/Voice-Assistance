@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=75.0", "wheel"]
+build-backend = "setuptools.backends.legacy:build"
+
+[project]
+name = "voice-assistant-backend"
+version = "0.1.0"
+description = "AI Voice Assistant — FastAPI Backend"
+requires-python = ">=3.13"
+authors = [{ name = "AI Voice Assistant Team" }]
+
+[tool.ruff]
+target-version = "py313"
+line-length = 100
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # isort
+    "B",   # flake8-bugbear
+    "C4",  # flake8-comprehensions
+    "UP",  # pyupgrade
+    "N",   # pep8-naming
+]
+ignore = [
+    "B008",  # do not perform function call in argument defaults (FastAPI depends)
+    "E501",  # line too long, handled by formatter
+]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "lf"
+
+[tool.ruff.isort]
+known-first-party = ["app"]
+
+[tool.mypy]
+python_version = "3.13"
+strict = true
+ignore_missing_imports = true
+plugins = ["pydantic.mypy"]
+exclude = ["tests/"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+env = [
+    "ENVIRONMENT=test",
+    "MONGODB_URL=mongodb://localhost:27017",
+    "MONGODB_DATABASE=voice_assistant_test",
+    "REDIS_URL=redis://localhost:6379/1",
+    "JWT_SECRET_KEY=test-secret-key-minimum-32-characters",
+    "OPENAI_API_KEY=sk-test",
+]
